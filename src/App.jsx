@@ -9,6 +9,7 @@ import ProductsSection from './components/sections/ProductsSection';
 import ExperienceSection from './components/sections/ExperienceSection';
 import CatalogSection from './components/sections/CatalogSection';
 import CTASection from './components/sections/CTASection';
+import CheckoutSection from './components/sections/CheckoutSection';
 import ProductModal from './components/ui/ProductModal';
 
 // Importar datos y utilidades
@@ -19,13 +20,14 @@ export default function RepuestosShop() {
   const [page, setPage] = useState('home');
   const [searchTerm, setSearchTerm] = useState('');
   const [topSearchTerm, setTopSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState(''); // ✅ NUEVO
+  const [selectedCategory, setSelectedCategory] = useState('');
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [productModalOpen, setProductModalOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false); // ✅ NUEVO
 
   // Funciones básicas
   const addToCart = (product) => {
@@ -52,6 +54,21 @@ export default function RepuestosShop() {
 
   const toggleDarkMode = () => {
     setDarkMode(!darkMode);
+  };
+
+  // ✅ NUEVO: Función para abrir checkout
+  const openCheckout = () => {
+    setCheckoutOpen(true);
+  };
+
+  // ✅ NUEVO: Función para cerrar checkout
+  const closeCheckout = () => {
+    setCheckoutOpen(false);
+  };
+
+  // ✅ NUEVO: Función para limpiar carrito
+  const clearCart = () => {
+    setCart([]);
   };
 
   // ✅ NUEVO: Función para cambiar de página y aplicar categoría
@@ -138,6 +155,7 @@ export default function RepuestosShop() {
         cartOpen={cartOpen}
         setCartOpen={setCartOpen}
         removeFromCart={removeFromCart}
+        openCheckout={openCheckout} // ✅ NUEVO: Pasar función
       />
 
       {page === 'home' ? (
@@ -182,16 +200,24 @@ export default function RepuestosShop() {
       )}
 
       <ProductModal
-  darkMode={darkMode}
-  productModalOpen={productModalOpen}
-  selectedProduct={selectedProduct}
-  closeProductModal={closeProductModal}
-  addToCart={addToCart}
-  products={products}
-  openProductModal={openProductModal} // ✅ AGREGAR ESTO
-/>
+        darkMode={darkMode}
+        productModalOpen={productModalOpen}
+        selectedProduct={selectedProduct}
+        closeProductModal={closeProductModal}
+        addToCart={addToCart}
+        products={products}
+      />
 
       <Footer darkMode={darkMode} />
+
+      {/* ✅ NUEVO: Modal de Checkout */}
+      <CheckoutSection
+        darkMode={darkMode}
+        cart={cart}
+        isOpen={checkoutOpen}
+        onClose={closeCheckout}
+        clearCart={clearCart}
+      />
     </div>
   );
 }

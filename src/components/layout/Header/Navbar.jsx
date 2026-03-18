@@ -17,14 +17,14 @@ export default function Navbar({
   darkModeStyles,
   toggleDarkMode, 
   scrollToTop, 
-  scrollToBottom, 
+  scrollToBottom, // ✅ Recibe scrollToBottom (que es scrollToFooter desde Header)
   setPage, 
   setSearchTerm, 
   scrollToSearch,
   cart,
   setCartOpen,
   setMenuOpen,
-  navigateToCategory // ✅ NUEVO: recibir la función para navegar por categoría
+  navigateToCategory
 }) {
   // Intentar importar repuestos, si falla usar local
   let repuestos = repuestosLocal;
@@ -38,10 +38,15 @@ export default function Navbar({
   }
 
   // ✅ NUEVO: Handler unificado para navegación
-  const handleNavigation = (searchTermOrCategory, useCategory = false) => {
+  const handleNavigation = (searchTermOrCategory, useCategory = false, useBrand = false) => {
     if (useCategory && navigateToCategory) {
       // Usar filtro de categoría
       navigateToCategory(searchTermOrCategory);
+    } else if (useBrand) {
+      // Usar búsqueda por marca
+      setPage('repuestos');
+      setSearchTerm(searchTermOrCategory.toLowerCase());
+      if (scrollToSearch) scrollToSearch();
     } else {
       // Usar búsqueda tradicional
       setPage('repuestos');
@@ -52,61 +57,60 @@ export default function Navbar({
 
   return (
     <nav style={{ 
-  background: '#dc2626', 
-  boxShadow: `0 2px 8px rgba(0,0,0,0.1)${darkModeStyles?.borderGlow ? ', ' + darkModeStyles.borderGlow : ''}`, 
-  position: 'sticky', 
-  top: 0, 
-  zIndex: 100,
-  // BORDE AMARILLO AÑADIDO
-  borderBottom: '4px solid #FFD700'
-}}>
-  <div style={{ 
-    maxWidth: '1200px', 
-    margin: '0 auto', 
-    padding: '0 20px', 
-    display: 'flex', 
-    justifyContent: 'space-between', 
-    alignItems: 'center', 
-    height: '70px' 
-  }}>
-    {/* Logo - VERSIÓN SIMPLIFICADA */}
-    <div style={{ 
-      display: 'flex', 
-      alignItems: 'center', 
-      cursor: 'pointer',
-      gap: '10px'
-    }} onClick={() => {
-      setPage('home');
-      scrollToTop();
+      background: '#dc2626', 
+      boxShadow: `0 2px 8px rgba(0,0,0,0.1)${darkModeStyles?.borderGlow ? ', ' + darkModeStyles.borderGlow : ''}`, 
+      position: 'sticky', 
+      top: 0, 
+      zIndex: 100 
     }}>
-      {/* CONTENEDOR DEL LOGO - SIN FONDO, SIN BORDE, SIN CLIP PATH */}
       <div style={{ 
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: '20px' // Altura similar al navbar
+        maxWidth: '1200px', 
+        margin: '0 auto', 
+        padding: '0 20px', 
+        display: 'flex', 
+        justifyContent: 'space-between', 
+        alignItems: 'center', 
+        height: '70px' 
       }}>
-        {/* TU LOGO - ESTILOS LIMPIOS */}
-        <img 
-          src="/images/awere.png"              
-          alt="Logo Repuestos" 
-          style={{ 
-            height: '90px',           // Controla el tamaño aquí
-            width: 'auto',            // Mantiene proporción
-            maxWidth: '150px',        // No se hace demasiado ancho
-            objectFit: 'contain',     // No distorsiona
-            display: 'block',
-            // SIN clipPath, SIN background, SIN border
-            transition: 'transform 0.3s ease'
+        {/* Logo */}
+        <div style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }} onClick={() => {
+        setPage('home');
+        scrollToTop();
+        }}>
+          <div style={{ 
+            width: '50px', 
+            height: '50px', 
+            borderRadius: '12px',
+            overflow: 'hidden',
+            background: 'white',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: darkMode ? `0 4px 12px rgba(0,0,0,0.2), 0 0 20px ${darkModeStyles?.accentColor || '#ff8200'}` : '0 4px 12px rgba(0,0,0,0.2)',
+            border: darkMode ? `3px solid ${darkModeStyles?.accentColor || '#ff8200'}` : '3px solid white',
+            transition: 'all 0.3s',
+            marginRight: '15px'
           }}
           onMouseOver={(e) => {
-            e.currentTarget.style.transform = 'scale(1.05)';
+            e.currentTarget.style.transform = 'scale(1.1)';
+            e.currentTarget.style.boxShadow = darkMode ? `0 6px 20px rgba(0,0,0,0.3), 0 0 30px ${darkModeStyles?.accentColor || '#ff8200'}` : '0 6px 20px rgba(0,0,0,0.3)';
           }}
           onMouseOut={(e) => {
             e.currentTarget.style.transform = 'scale(1)';
+            e.currentTarget.style.boxShadow = darkMode ? `0 4px 12px rgba(0,0,0,0.2), 0 0 20px ${darkModeStyles?.accentColor || '#ff8200'}` : '0 4px 12px rgba(0,0,0,0.2)';
           }}
-        />
-      </div>
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=200&h=200&fit=crop&crop=center" 
+              alt="Logo" 
+              style={{ 
+                width: '100%', 
+                height: '100%', 
+                objectFit: 'cover',
+                clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)'
+              }} 
+            />
+          </div>
         </div>
 
         {/* Menú central */}
@@ -227,7 +231,7 @@ export default function Navbar({
               {["Hyundai", "Geely", "Toyota", "Nissan", "Chevrolet", "Kia"].map((marca, i) => (
                 <div 
                   key={i} 
-                  onClick={() => handleNavigation(marca, false)} // Usar búsqueda para marcas
+                  onClick={() => handleNavigation(marca, false, true)} // ✅ USAR useBrand=true
                   style={{ 
                     color: darkModeStyles?.textColor || (darkMode ? '#ffffff' : '#333'), 
                     padding: '12px 18px', 

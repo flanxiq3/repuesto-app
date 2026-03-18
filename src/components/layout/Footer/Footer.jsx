@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Phone, Mail, Facebook, Instagram, Twitter } from 'lucide-react';
+import { MapPin, Phone, Mail, Facebook, Instagram, Twitter, Map } from 'lucide-react';
 
 export default function Footer({ darkMode }) {
   const styles = darkMode ? {
@@ -22,6 +22,10 @@ export default function Footer({ darkMode }) {
   const whatsappMessage = "Hola, estoy interesado en sus repuestos automotrices";
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
+  // Coordenadas de Lima, Perú (Centro aproximado)
+  const mapLocation = "Av.+Javier+Prado+Este,+San+Isidro,+Lima,+Peru";
+  const googleMapsEmbed = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62430.29449840635!2d-77.04277989999999!3d-12.0621065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c85b4f3ff5d3%3A0x4a5d8e6d8f8c8d6e!2sSan%20Isidro%2C%20Lima%2C%20Peru!5e0!3m2!1sen!2spe!4v1234567890123!5m2!1sen!2spe`;
+
   return (
     <footer id="footer-contacto" style={{ 
       background: styles.bg, 
@@ -31,14 +35,12 @@ export default function Footer({ darkMode }) {
     }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         
-        {/* ✅ SECCIÓN DESTACADA DE WHATSAPP */}
-        <div style={{  
+        {/* ✅ SECCIÓN DE WHATSAPP CON MAPA */}
+        <div style={{
           background: `linear-gradient(135deg, #25D366 0%, #128C7E 100%)`,
           borderRadius: '16px',
           padding: '40px',
           marginBottom: '50px',
-          textAlign: 'center',
-          boxShadow: '0 8px 32px rgba(37, 211, 102, 0.3)',
           position: 'relative',
           overflow: 'hidden'
         }}>
@@ -62,71 +64,139 @@ export default function Footer({ darkMode }) {
             borderRadius: '50%'
           }}></div>
 
-          <div style={{ position: 'relative', zIndex: 1 }}>
-            <div style={{ 
-              fontSize: '48px', 
-              marginBottom: '15px',
-              animation: 'pulse 2s infinite'
-            }}>
-              💬
+          <div style={{ 
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: '40px',
+            position: 'relative',
+            zIndex: 1
+          }}>
+            {/* Columna izquierda: WhatsApp */}
+            <div style={{ textAlign: 'center' }}>
+              <div style={{ 
+                fontSize: '48px', 
+                marginBottom: '15px',
+                animation: 'pulse 2s infinite'
+              }}>
+                💬
+              </div>
+              <h2 style={{ 
+                fontSize: '32px', 
+                fontWeight: '800', 
+                marginBottom: '15px',
+                color: 'white',
+                textShadow: '0 2px 4px rgba(0,0,0,0.2)'
+              }}>
+                ¿Necesitas ayuda?
+              </h2>
+              <p style={{ 
+                fontSize: '18px', 
+                marginBottom: '30px',
+                color: 'rgba(255,255,255,0.95)',
+                maxWidth: '400px',
+                margin: '0 auto 30px'
+              }}>
+                Contáctanos por WhatsApp y te ayudaremos a encontrar el repuesto perfecto para tu vehículo
+              </p>
+              <a 
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  background: 'white',
+                  color: '#25D366',
+                  padding: '18px 40px',
+                  borderRadius: '50px',
+                  fontSize: '20px',
+                  fontWeight: '800',
+                  textDecoration: 'none',
+                  boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
+                  transition: 'all 0.3s',
+                  border: 'none',
+                  cursor: 'pointer'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-4px) scale(1.05)';
+                  e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.3)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.2)';
+                }}
+              >
+                <span style={{ fontSize: '28px' }}>📱</span>
+                <span>Chatea con nosotros</span>
+              </a>
+              <div style={{ 
+                marginTop: '20px',
+                fontSize: '16px',
+                color: 'rgba(255,255,255,0.9)',
+                fontWeight: '600'
+              }}>
+                +51 960 135 357
+              </div>
             </div>
-            <h2 style={{ 
-              fontSize: '32px', 
-              fontWeight: '800', 
-              marginBottom: '15px',
-              color: 'white',
-              textShadow: '0 2px 4px rgba(0,0,0,0.2)'
+
+            {/* ✅ Columna derecha: MAPA DE GOOGLE */}
+            <div style={{
+              borderRadius: '12px',
+              overflow: 'hidden',
+              boxShadow: '0 8px 24px rgba(0,0,0,0.3)',
+              border: '4px solid rgba(255,255,255,0.2)',
+              minHeight: '300px'
             }}>
-              ¿Necesitas ayuda?
-            </h2>
-            <p style={{ 
-              fontSize: '18px', 
-              marginBottom: '30px',
-              color: 'rgba(255,255,255,0.95)',
-              maxWidth: '600px',
-              margin: '0 auto 30px'
-            }}>
-              Contáctanos por WhatsApp y te ayudaremos a encontrar el repuesto perfecto para tu vehículo
-            </p>
-            <a 
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: 'inline-flex',
+              <iframe
+                src={googleMapsEmbed}
+                width="100%"
+                height="300"
+                style={{ border: 0, display: 'block' }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Ubicación de nuestra tienda"
+              ></iframe>
+              
+              {/* Info de ubicación sobre el mapa */}
+              <div style={{
+                background: 'rgba(255,255,255,0.95)',
+                padding: '15px 20px',
+                display: 'flex',
                 alignItems: 'center',
-                gap: '12px',
-                background: 'white',
-                color: '#25D366',
-                padding: '18px 40px',
-                borderRadius: '50px',
-                fontSize: '20px',
-                fontWeight: '800',
-                textDecoration: 'none',
-                boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
-                transition: 'all 0.3s',
-                border: 'none',
-                cursor: 'pointer'
-              }}
-              onMouseOver={(e) => {
-                e.currentTarget.style.transform = 'translateY(-4px) scale(1.05)';
-                e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.3)';
-              }}
-              onMouseOut={(e) => {
-                e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.2)';
-              }}
-            >
-              <span style={{ fontSize: '28px' }}>📱</span>
-              <span>Chatea con nosotros</span>
-            </a>
-            <div style={{ 
-              marginTop: '20px',
-              fontSize: '16px',
-              color: 'rgba(255,255,255,0.9)',
-              fontWeight: '600'
-            }}>
-              +51 960 135 357
+                gap: '12px'
+              }}>
+                <div style={{
+                  background: '#25D366',
+                  borderRadius: '50%',
+                  width: '40px',
+                  height: '40px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}>
+                  <MapPin size={22} color="white" />
+                </div>
+                <div>
+                  <div style={{ 
+                    fontSize: '14px', 
+                    fontWeight: '700',
+                    color: '#25D366',
+                    marginBottom: '4px'
+                  }}>
+                    📍 Visítanos
+                  </div>
+                  <div style={{ 
+                    fontSize: '13px', 
+                    color: '#333',
+                    lineHeight: '1.4'
+                  }}>
+                    Av. Principal 123, San Isidro, Lima, Perú
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -312,7 +382,7 @@ export default function Footer({ darkMode }) {
                 margin: 0
               }}>
                 Lun - Vie: 8:00 AM - 7:00 PM<br/>
-                Sábados: 9:00 AM - 5:00 PM<br/>
+                Sábados: 9:00 AM - 6:00 PM<br/>
                 Domingos: Cerrado
               </p>
             </div>

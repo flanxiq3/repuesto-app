@@ -1,7 +1,7 @@
 import React from 'react';
 import { X, Trash2, ShoppingBag, Plus, Minus } from 'lucide-react';
 
-export default function CartDrawer({ darkMode, cart, cartOpen, setCartOpen, removeFromCart }) {
+export default function CartDrawer({ darkMode, cart, cartOpen, setCartOpen, removeFromCart, openCheckout }) {
   const styles = darkMode ? {
     bg: '#1e1e1e',
     textColor: '#ffffff',
@@ -237,6 +237,10 @@ export default function CartDrawer({ darkMode, cart, cartOpen, setCartOpen, remo
             {/* Botones de acción */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <button
+                onClick={() => {
+                  setCartOpen(false);
+                  openCheckout();
+                }}
                 style={{
                   width: '100%',
                   padding: '14px',

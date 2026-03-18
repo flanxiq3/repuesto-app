@@ -5,7 +5,7 @@ export default function ProductCard({ product, darkMode, openProductModal, addTo
   const styles = darkMode ? {
     cardBg: '#1e1e1e',
     textColor: '#ffffff',
-    borderColor: '#333333',
+    borderColor: '#ff8200',
     redAccent: '#dc2626',
     mutedText: '#aaaaaa'
   } : {
@@ -40,28 +40,29 @@ Estoy interesado en este producto:
 
   return (
     <div 
-      style={{ 
-        background: styles.cardBg,
-        border: `1px solid ${styles.borderColor}`,
-        borderRadius: '12px',
-        overflow: 'hidden',
-        transition: 'all 0.3s',
-        cursor: 'pointer',
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%'
-      }}
-      onMouseOver={(e) => {
-        e.currentTarget.style.transform = 'translateY(-8px)';
-        e.currentTarget.style.boxShadow = darkMode 
-          ? '0 12px 24px rgba(220, 38, 38, 0.3)' 
-          : '0 12px 24px rgba(0,0,0,0.15)';
-      }}
-      onMouseOut={(e) => {
-        e.currentTarget.style.transform = 'translateY(0)';
-        e.currentTarget.style.boxShadow = 'none';
-      }}
-    >
+  style={{ 
+    background: styles.cardBg,
+    border: `5px solid ${darkMode ? '#ff8200' : styles.borderColor}`,
+    borderRadius: '12px',
+    overflow: 'hidden',
+    transition: 'all 0.3s',
+    cursor: 'pointer',
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%',
+    // ✅ Agrega esto para modo oscuro:
+  boxShadow: 'none',  }}
+  onMouseOver={(e) => {
+    e.currentTarget.style.transform = 'translateY(-8px)';
+    e.currentTarget.style.boxShadow = darkMode 
+      ? '0 12px 24px rgba(255, 130, 0, 0.45)'  // ✅ naranja en hover modo oscuro
+      : '0 12px 24px rgba(0,0,0,0.15)';
+  }}
+   onMouseOut={(e) => {
+  e.currentTarget.style.transform = 'translateY(0)';
+  e.currentTarget.style.boxShadow = 'none'; // sin glow al soltar
+}}
+>
       {/* Imagen del producto */}
       <div 
         style={{ 
